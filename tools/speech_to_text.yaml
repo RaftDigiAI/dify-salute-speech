@@ -1,0 +1,239 @@
+identity:
+  name: speech_to_text
+  author: raftds
+  label:
+    en_US: Speech to text
+    ru_RU: Распознавание речи
+
+description:
+  human:
+    en_US: Recognize speech
+    ru_RU: Распознавание речи
+  llm: Recognize speech (Russian/English)
+
+parameters:
+  - name: audio_file_url
+    type: file
+    required: true
+    label:
+      en_US: Audio File
+    human_description:
+      en_US: "Upload the audio file to be processed"
+    llm_description: "The uploaded audio file will be processed for speech recognition"
+    form: llm
+
+  - name: model
+    type: select
+    required: false
+    label:
+      en_US: Recognition Model
+    human_description:
+      en_US: "Choose the recognition model type"
+    llm_description: "Speech recognition model type"
+    form: form
+    options:
+      - label:
+          en_US: General
+        value: general
+      - label:
+          en_US: Call Center
+        value: callcenter
+
+  - name: audio_encoding
+    type: select
+    required: true
+    label:
+      en_US: Audio Encoding
+    human_description:
+      en_US: "Choose the audio codec format"
+    llm_description: "Audio encoding format for the input file"
+    form: form
+    options:
+      - label:
+          en_US: PCM 16-bit Little Endian
+        value: PCM_S16LE
+      - label:
+          en_US: OPUS
+        value: OPUS
+      - label:
+          en_US: MP3
+        value: MP3
+      - label:
+          en_US: FLAC
+        value: FLAC
+      - label:
+          en_US: A-Law
+        value: ALAW
+      - label:
+          en_US: μ-Law
+        value: MULAW
+
+  - name: sample_rate
+    type: number
+    required: false
+    label:
+      en_US: Sample Rate
+    human_description:
+      en_US: "Audio sampling frequency in Hz"
+    llm_description: "Audio sampling frequency for recognition"
+    form: form
+
+  - name: language
+    type: select
+    required: false
+    label:
+      en_US: Language
+    human_description:
+      en_US: "Choose the language for speech recognition"
+    llm_description: "Language setting for speech recognition"
+    form: form
+    options:
+      - label:
+          en_US: Russian
+        value: ru-RU
+      - label:
+          en_US: English (US)
+        value: en-US
+
+  - name: enable_profanity_filter
+    type: boolean
+    required: false
+    label:
+      en_US: Enable Profanity Filter
+    human_description:
+      en_US: "Filter out obscene language from recognition results"
+    llm_description: "Enable profanity filtering in recognition output"
+    form: form
+
+  - name: hypotheses_count
+    type: number
+    required: false
+    label:
+      en_US: Hypotheses Count
+    human_description:
+      en_US: "Number of alternative recognition hypotheses (0-10)"
+    llm_description: "Number of alternative recognition results to return"
+    form: form
+    min: 0
+    max: 10
+
+  - name: no_speech_timeout
+    type: string
+    required: false
+    label:
+      en_US: No Speech Timeout
+    human_description:
+      en_US: "Wait interval for user speech (e.g., '5s', '1h')"
+    llm_description: "Timeout for waiting user speech input (e.g., '5s', '1h')"
+    form: form
+
+  - name: max_speech_timeout
+    type: string
+    required: false
+    label:
+      en_US: Max Speech Timeout
+    human_description:
+      en_US: "Maximum utterance length before forced EOU (e.g., '5s', '1h')"
+    llm_description: "Maximum speech duration before forced end of utterance (e.g., '5s', '1h')"
+    form: form
+
+  - name: hints_words
+    type: string
+    required: false
+    label:
+      en_US: Recognition Hints - Words
+    human_description:
+      en_US: "Words or phrases to enhance recognition accuracy (separated by commas)"
+    llm_description: "Words or phrases to improve recognition accuracy"
+    form: form
+
+  - name: hints_enable_letters
+    type: boolean
+    required: false
+    label:
+      en_US: Enable Letters Recognition
+    human_description:
+      en_US: "Improve recognition of individual letters and short words"
+    llm_description: "Enable enhanced recognition for letters and short words"
+    form: form
+
+  - name: hints_eou_timeout
+    type: string
+    required: false
+    label:
+      en_US: EOU Timeout
+    human_description:
+      en_US: "End of Utterance recognition timeout (e.g., '5s', '1h')"
+    llm_description: "Timeout for end of utterance recognition (e.g., '5s', '1h')"
+    form: form
+
+  - name: channels_count
+    type: number
+    required: false
+    label:
+      en_US: Channels Count
+    human_description:
+      en_US: "Number of audio channels (1-10)"
+    llm_description: "Number of channels in multichannel audio"
+    form: form
+    min: 1
+    max: 10
+
+  - name: speaker_separation_enable
+    type: boolean
+    required: false
+    label:
+      en_US: Enable Speaker Separation
+    human_description:
+      en_US: "Enable speaker separation and identification"
+    llm_description: "Enable speaker separation feature"
+    form: form
+
+  - name: speaker_separation_enable_only_main_speaker
+    type: boolean
+    required: false
+    label:
+      en_US: Main Speaker Only
+    human_description:
+      en_US: "Return only the main speaker's speech"
+    llm_description: "Return only main speaker recognition results"
+    form: form
+
+  - name: speaker_separation_count
+    type: number
+    required: false
+    label:
+      en_US: Max Speakers Count
+    human_description:
+      en_US: "Maximum number of speakers to identify (1-10)"
+    llm_description: "Maximum number of speakers to separate"
+    form: form
+    min: 1
+    max: 10
+
+  - name: insight_models
+    type: select
+    required: false
+    label:
+      en_US: Insight Models
+    human_description:
+      en_US: "Customer satisfaction assessment models"
+    llm_description: "Models for assessing customer satisfaction from audio"
+    form: form
+    options:
+      - label:
+          en_US: Customer Satisfaction Index
+        value: csi
+      - label:
+          en_US: Call Features
+        value: call_features
+      - label:
+          en_US: Issue Resolution
+        value: is_solved
+      - label:
+          en_US: All Models
+        value: "csi, call_features, is_solved"
+
+extra:
+  python:
+    source: tools/speech_to_text.py

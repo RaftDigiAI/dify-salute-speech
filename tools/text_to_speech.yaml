@@ -1,0 +1,83 @@
+identity:
+  name: text_to_speech
+  author: raftds
+  label:
+    en_US: Text to Speech
+    ru_RU: Синтез речи
+
+description:
+  human:
+    en_US: Synthesize text
+    ru_RU: Синтез текста
+  llm: Synthesize text (Russian/English)
+
+parameters:
+  - name: text
+    type: string
+    required: true
+    label:
+      en_US: Text
+    human_description:
+      en_US: "Enter the text you want to synthesize"
+      ru_RU: "Введите текст, который вы хотите синтезировать"
+    llm_description: "The text will be synthesized by one of the selected voices, minimum character count ~400 characters"
+    form: form
+
+  - name: voice
+    type: select
+    required: true
+    label:
+      en_US: Voice
+      ru_RU: Голос
+    human_description:
+      en_US: "Select the voice you want to synthesize the text with"
+      ru_RU: "Выберите голос, которым вы хотите синтезировать текст"
+    llm_description: "The voice to use for speech synthesis"
+    form: form
+    options:
+      - label:
+          en_US: Russian Natalia (24kHz)
+        value: Nec_24000
+      - label:
+          en_US: Russian Natalia (8kHz)
+        value: Nec_8000
+      - label:
+          en_US: Russian Boris (24kHz)
+        value: Bys_24000
+      - label:
+          en_US: Russian Boris (8kHz)
+        value: Bys_8000
+      - label:
+          en_US: Russian Marfa (24kHz)
+        value: May_24000
+      - label:
+          en_US: Russian Marfa (8kHz)
+        value: May_8000
+      - label:
+          en_US: Russian Taras (24kHz)
+        value: Tur_24000
+      - label:
+          en_US: Russian Taras (8kHz)
+        value: Tur_8000
+      - label:
+          en_US: Russian Alexandra (24kHz)
+        value: Ost_24000
+      - label:
+          en_US: Russian Alexandra (8kHz)
+        value: Ost_8000
+      - label:
+          en_US: Russian Sergey (24kHz)
+        value: Pon_24000
+      - label:
+          en_US: Russian Sergey (8kHz)
+        value: Pon_8000
+      - label:
+          en_US: English Kira (24kHz)
+        value: Kin_24000
+      - label:
+          en_US: English Kira (8kHz)
+        value: Kin_8000
+
+extra:
+  python:
+    source: tools/text_to_speech.py

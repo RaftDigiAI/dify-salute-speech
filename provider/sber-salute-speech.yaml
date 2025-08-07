@@ -1,0 +1,32 @@
+identity:
+  author: raftds
+  name: sber-salute-speech
+  label:
+    en_US: Sber Salute Speech
+    ru_RU: Салют Спич от Сбера
+  description:
+    en_US: Text-To-Speech/Speech-To-Text via Salute Speech
+    ru_RU: Синтез и Распознавание текста через Salute Speech
+  icon: salute_speech.svg
+
+credentials_for_provider:
+  authorization_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Authorization Key
+    placeholder:
+      en_US: Please input your Salute Speech Authorization key
+      ru_RU: Введите ключ авторизации для Salute Speech.
+    help:
+      en_US: How to get Salute Speech Authorization key
+      ru_RU: Как получить Salute Speech  Authorization key
+    url: https://developers.sber.ru/docs/ru/salutespeech/api/authentication#poluchite-avtorizatsionnye-dannye
+
+tools:
+  - tools/text_to_speech.yaml
+  - tools/speech_to_text.yaml
+
+extra:
+  python:
+    source: provider/sber-salute-speech.py

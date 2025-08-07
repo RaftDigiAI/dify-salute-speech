@@ -1,0 +1,4 @@
+dify_plugin~=0.4.0
+aiohttp~=3.12.13
+mypy~=1.16.1
+ruff~=0.12.1
